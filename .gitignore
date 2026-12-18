@@ -24,3 +24,6 @@ Thumbs.db
 # Flask instance folder
 instance/
 *.log
+
+# Generated PDF files
+*.pdf
