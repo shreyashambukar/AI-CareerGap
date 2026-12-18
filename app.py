@@ -173,9 +173,21 @@ def gemini_generate(prompt: str) -> tuple[str, bool]:
 # ---------------------------------------------------------------------------
 
 def normalise(skill: str) -> str:
-    """Lowercase and strip a skill string for comparison."""
-    return skill.strip().lower()
+    """Normalize skill names for consistent comparison."""
 
+    skill = skill.strip().lower()
+
+    aliases = {
+        "powerbi": "power bi",
+        "ms excel": "excel",
+        "microsoft excel": "excel",
+        "ml": "machine learning",
+        "ai": "artificial intelligence",
+        "postgres": "postgresql",
+        "js": "javascript",
+    }
+
+    return aliases.get(skill, skill)
 
 def parse_skills_input(raw: str) -> list[str]:
     """
@@ -594,7 +606,7 @@ Their current skill gaps are: {gaps_str}.{roadmap_str}
 
 The student asks: {message}
 
-Give a helpful, practical, and encouraging reply in 3–5 sentences.
+Give a helpful, practical, and encouraging reply in 3â€“5 sentences.
 Focus on actionable advice. If you mention resources, give search queries, not URLs."""
 
     reply, success = gemini_generate(prompt)
